@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The 13 Most Powerful Words in AI Right Now | AI with Unnati</title>
+<meta name="description" content="A free guide by Unnati Tripathi: agent swarms, compaction, model routing, RSI, sub-agent roles, agent spawning, token efficiency, self-healing workflows, Skydive, software factories, orchestration, evals and worktrees. What each one means, the paper to start with, and free videos to learn it.">
+<meta name="theme-color" content="#D02B2F">
+<meta property="og:title" content="The 13 most powerful words in AI right now">
+<meta property="og:description" content="Agent swarms, compaction, model routing, Skydive, evals, worktrees and more. What they mean and where to learn them for free. By @aiwithunnati">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#D02B2F;
+    --red-deep:#B32226;
+    --cream:#FFF8E7;
+    --cream-2:#FAEEDC;
+    --sage-bg:#F3F0DE;
+    --sage:#7F9478;
+    --ink:#1E1E1E;
+    --ink-soft:#4A4644;
+    --line:#E7DDC9;
+    --code:#1A1714;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .display{font-family:"Anton","Impact","Arial Narrow Bold",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+  .eyebrow{font-family:"Anton","Impact",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:15px;color:var(--red)}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header.site{border-bottom:2px solid var(--line);padding:28px 0 20px;text-align:center}
+  header.site .brand{font-size:clamp(28px,6vw,40px);color:var(--red);text-decoration:none}
+  header.site nav{margin-top:12px;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:0 16px}
+  header.site nav a{text-decoration:none;color:var(--ink-soft)}
+  header.site nav a:hover{color:var(--red)}
+
+  /* Hero */
+  .hero{background:var(--red);color:var(--cream);padding:60px 0 54px}
+  .byline{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:17px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);padding:7px 14px;text-decoration:none;font-family:"Anton","Impact",sans-serif;letter-spacing:.12em;font-size:14px;text-transform:uppercase;color:var(--cream)}
+  .chip:hover{background:rgba(255,255,255,.24)}
+  .chip svg{width:14px;height:14px}
+  .tag{display:inline-block;margin-top:30px;background:var(--cream);color:var(--red);padding:9px 16px 7px;font-size:16px;letter-spacing:.14em}
+  .hero h1{font-size:clamp(46px,11vw,98px);margin:20px 0 24px;max-width:13ch}
+  .hero p.lede{font-size:clamp(19px,2.6vw,23px);max-width:46ch;margin:0;color:#FFF3E6}
+  .hero-cta{margin-top:34px;background:var(--cream);color:var(--ink);padding:24px 24px 22px;border-left:6px solid var(--ink);max-width:660px}
+  .hero-cta .label{font-weight:700;font-size:16px}
+  .hero-cta .label strong{color:var(--red)}
+  .hero-cta p{margin:6px 0 16px;font-size:17px;color:var(--ink-soft)}
+
+  /* Sections */
+  section.block{padding:66px 0 6px}
+  section.block h2{font-size:clamp(36px,7vw,58px);margin:12px 0 16px}
+  .intro{max-width:62ch;color:var(--ink-soft);margin:0 0 28px}
+
+  .why{background:var(--sage-bg);border-left:6px solid var(--sage);padding:24px 26px;margin:0}
+  .why .eyebrow{color:var(--sage)}
+  .why p{margin:8px 0 0}
+  .why a{color:var(--red);font-weight:700}
+
+  /* Feature strip */
+  .flow{display:grid;gap:0;border:2px solid var(--ink);background:#fff}
+  .flow div{padding:18px 20px;border-bottom:2px solid var(--ink)}
+  .flow div:last-child{border-bottom:0}
+  .flow b{display:block;font-family:"Anton","Impact",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:20px;color:var(--red);margin-bottom:2px}
+
+  /* Buttons */
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btn{display:inline-block;background:var(--red);color:var(--cream);text-decoration:none;font-family:"Anton","Impact",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:16px;padding:14px 20px 12px;border:0;cursor:pointer;transition:background .15s}
+  .btn:hover{background:var(--red-deep)}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--cream)}
+
+  /* Topic map */
+  .map{display:grid;gap:16px}
+  .cluster{background:#fff;border:2px solid var(--ink);padding:20px 20px 16px}
+  .cluster h4{font-family:"Anton","Impact",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:21px;margin:0 0 4px}
+  .cluster p{margin:0 0 10px;color:var(--ink-soft);font-size:16px}
+  .cluster ol{list-style:none;padding:0;margin:0}
+  .cluster li{border-top:1.5px solid var(--line)}
+  .cluster li a{display:flex;gap:12px;align-items:baseline;padding:9px 0;text-decoration:none;font-weight:700;font-size:17px}
+  .cluster li a:hover{color:var(--red)}
+  .cluster li span{font-family:"Anton","Impact",sans-serif;color:var(--red);font-size:18px;min-width:26px;font-weight:400}
+
+  /* Topic cards */
+  .proj{background:#fff;border:3px solid var(--ink);padding:26px 20px;margin:0 0 30px;scroll-margin-top:16px}
+  .proj .ptag{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .proj .ptag span{font-family:"Anton","Impact",sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px;padding:4px 9px 3px;background:var(--ink);color:var(--cream)}
+  .proj .ptag span.r{background:var(--red)}
+  .proj .ptag span.s{background:var(--sage)}
+  .proj h3{font-size:clamp(34px,7.5vw,54px);margin:4px 0 10px;line-height:1}
+  .proj .one{font-size:clamp(18px,2.4vw,21px);margin:0 0 16px;font-weight:500}
+  .proj h4{font-family:"Anton","Impact",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:20px;margin:24px 0 6px}
+  .proj p{margin:0 0 10px}
+  .proj a{color:var(--red);font-weight:700}
+  .proj .pwhy{background:var(--cream-2);border-left:4px solid var(--red);padding:12px 16px;margin:0}
+  .now{list-style:none;padding:0;margin:6px 0 0;border:2px solid var(--ink)}
+  .now li{padding:12px 14px;border-bottom:1.5px solid var(--line);font-size:16.5px}
+  .now li:last-child{border-bottom:0}
+  .now b{font-family:"Anton","Impact",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin-right:6px}
+  .learn{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px}
+  .learn li{padding:10px 12px 10px 38px;background:var(--cream);position:relative;font-size:16px}
+  .learn li::before{content:"✓";position:absolute;left:12px;top:9px;color:var(--red);font-weight:700}
+  .warn{background:#fff;border:3px solid var(--red);padding:14px 16px;margin:14px 0 0;font-size:16px}
+  .warn b{color:var(--red)}
+
+  /* Research papers */
+  .papers{display:grid;gap:12px;margin-top:6px}
+  .paper{background:var(--cream);border:2px solid var(--ink);padding:16px 18px;font-size:16px}
+  .paper.main{background:var(--ink);color:var(--cream)}
+  .paper span{display:block}
+  .paper .plabel{display:inline-block;font-family:"Anton","Impact",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:12.5px;padding:3px 8px 2px;background:var(--ink);color:var(--cream);margin-bottom:10px}
+  .paper.main .plabel{background:var(--red)}
+  .proj .paper a.ptitle{display:block;font-family:"Anton","Impact",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:21px;line-height:1.15;color:var(--ink);text-decoration:none}
+  .proj .paper.main a.ptitle{color:var(--cream)}
+  .proj .paper a.ptitle::after{content:" ↗";color:var(--red)}
+  .proj .paper a.ptitle:hover{color:var(--red)}
+  .paper .pmeta{font-size:14.5px;font-weight:700;margin:6px 0;color:var(--ink-soft)}
+  .paper.main .pmeta{color:#D9CDB8}
+  .paper .pread{margin-top:10px;padding-top:10px;border-top:1.5px solid rgba(255,248,231,.22);font-size:15px}
+  .proj .paper.main .pread a{color:#FF8A7A}
+
+  /* Paper reading list */
+  .plist{list-style:none;padding:0;margin:0;border-top:3px solid var(--ink)}
+  .plist li{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px 0;border-bottom:1.5px solid var(--line)}
+  .plist li:last-child{border-bottom:3px solid var(--ink)}
+  .plist .pn{font-family:"Anton","Impact",sans-serif;font-size:34px;line-height:1;color:var(--red)}
+  .plist .ptopic{display:block;font-family:"Anton","Impact",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--ink-soft)}
+  .plist a{display:block;font-weight:700;font-size:18px;line-height:1.35;color:var(--ink);text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px;margin:2px 0 3px}
+  .plist a:hover{color:var(--red)}
+  .plist em{font-style:normal;font-size:15px;color:var(--ink-soft)}
+  .passes{list-style:none;padding:0;margin:10px 0 0;counter-reset:p}
+  .passes li{counter-increment:p;position:relative;padding:6px 0 6px 34px}
+  .passes li::before{content:counter(p);position:absolute;left:0;top:4px;font-family:"Anton","Impact",sans-serif;font-size:22px;color:var(--sage)}
+
+  /* Resource list */
+  .res{list-style:none;padding:0;margin:8px 0 0;border-top:2px solid var(--ink)}
+  .res li{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:start;padding:11px 0;border-bottom:1.5px solid var(--line);font-size:16px}
+  .res li:last-child{border-bottom:2px solid var(--ink)}
+  .kind{font-family:"Anton","Impact",sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;padding:4px 0 3px;text-align:center;background:var(--ink);color:var(--cream);margin-top:2px}
+  .kind.watch{background:var(--red)}
+  .kind.try{background:var(--sage)}
+  .res a{color:var(--ink);font-weight:700;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+  .res a:hover{color:var(--red)}
+  .res em{font-style:normal;color:var(--ink-soft)}
+  .track{display:block;margin-top:16px;padding:10px 14px;background:var(--cream-2);border-left:4px solid var(--red);font-size:16px}
+
+  /* Pick your lane */
+  .pick{display:grid;gap:0;border:2px solid var(--ink);background:#fff;margin-bottom:26px}
+  .pick div{padding:18px 18px;border-bottom:2px solid var(--ink)}
+  .pick div:last-child{border-bottom:0}
+  .pick b{display:block;font-family:"Anton","Impact",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:20px;color:var(--red);margin-bottom:4px}
+  .pick p{margin:0 0 8px;font-size:15.5px;color:var(--ink-soft)}
+  .pick .order{display:flex;flex-wrap:wrap;gap:6px}
+  .pick .order a{font-family:"Anton","Impact",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:13px;padding:4px 8px 3px;background:var(--ink);color:var(--cream);text-decoration:none}
+  .pick .order a:hover{background:var(--red)}
+
+  .note{background:#fff;border:2px solid var(--ink);padding:18px 20px;margin:12px 0}
+  .note b{color:var(--red)}
+  .note a{color:var(--red);font-weight:700}
+
+  /* CTA band */
+  .cta-band{background:var(--red);padding:66px 0;margin-top:76px}
+  .cta-card{background:var(--cream);padding:32px 26px 30px}
+  .cta-card h3{font-size:clamp(30px,6vw,46px);margin:10px 0 14px}
+  .cta-card p{margin:0 0 20px;color:var(--ink-soft);max-width:56ch}
+
+  footer.site{padding:52px 0 58px;text-align:center;color:var(--ink-soft);font-size:16px}
+  footer.site .name{font-family:"Anton","Impact",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:26px;color:var(--ink)}
+  footer.site .title{margin:4px 0 12px}
+  footer.site a{color:var(--red);font-weight:700;text-decoration:none}
+  footer.site .fine{margin:22px auto 0;font-size:13px;max-width:60ch}
+  footer.site .copy{margin-top:18px;font-size:15px}
+
+  .totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--cream);font-family:"Anton","Impact",sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:13px;padding:10px 12px 8px;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
+  .totop.show{opacity:1;pointer-events:auto}
+  .totop:hover{background:var(--red)}
+
+  @media (min-width:760px){
+    .wrap{padding:0 24px}
+    .flow{grid-template-columns:repeat(5,1fr)}
+    .flow div{border-bottom:0;border-right:2px solid var(--ink)}
+    .flow div:last-child{border-right:0}
+    .map{grid-template-columns:1fr 1fr}
+    .proj{padding:32px 30px}
+    .learn{grid-template-columns:1fr 1fr}
+    .papers{grid-template-columns:3fr 2fr}
+    .papers.one{grid-template-columns:1fr}
+    .pick{grid-template-columns:1fr 1fr}
+    .pick div:nth-child(odd){border-right:2px solid var(--ink)}
+    .pick div:nth-last-child(-n+2){border-bottom:0}
+  }
+  @media (max-width:520px){
+    body{font-size:17px}
+    .res li{grid-template-columns:1fr;gap:4px}
+    .kind{justify-self:start;padding:4px 9px 3px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  /* Story */
+  .story{background:var(--code);color:var(--cream);padding:26px 22px 18px;margin:34px 0 0;border-left:6px solid var(--red)}
+  .story .eyebrow{color:#FF8A7A}
+  .story > p{margin:8px 0 6px;font-size:17px;color:#F1E6D2}
+  .story ol{list-style:none;padding:0;margin:10px 0 0;counter-reset:s}
+  .story li{counter-increment:s;position:relative;padding:10px 0 10px 42px;border-top:1px solid rgba(255,248,231,.14);font-size:16.5px}
+  .story li::before{content:counter(s);position:absolute;left:0;top:8px;font-family:"Anton","Impact",sans-serif;font-size:24px;line-height:1.1;color:var(--red)}
+  .story a{color:#FF8A7A;font-weight:700}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--cream-2);padding:1px 6px;color:var(--ink)}
+  .paper.main code{background:rgba(255,248,231,.14);color:var(--cream)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <a class="brand display" href="https://www.instagram.com/aiwithunnati/" target="_blank" rel="noopener">AI with Unnati</a>
+  <nav aria-label="Guide sections">
+    <a href="#map">The 13</a>
+    <a href="#topics">Explained</a>
+    <a href="#papers">The papers</a>
+    <a href="#start">Where to start</a>
+    <a href="#basics">The basics</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="byline">
+      <span>A free guide by <strong>Unnati Tripathi</strong></span>
+      <a class="chip" href="https://www.instagram.com/aiwithunnati/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        @aiwithunnati
+      </a>
+    </div>
+    <span class="tag display">Free guide · The agent era</span>
+    <h1 class="display">The 13 most powerful words in AI right now.</h1>
+    <p class="lede">Agent swarms, compaction, model routing, worktrees and the rest. Learn to use them properly and you'll be able to get more done than any single person could before. For each word: what it means, where it stands right now, why it matters, the research paper to start with, and free videos and courses to learn it.</p>
+    <div class="hero-cta">
+      <div class="label">How to use this: <strong>learn the story first</strong></div>
+      <p>These 13 words aren't separate tricks. They're parts of one system. Read the 10-step story in Part 01 and you'll see how they fit, then go deep on the ones you need. Every resource here is free. Last checked: 19 December 2026.</p>
+      <div class="btn-row">
+        <a class="btn" href="#map">See the 13</a>
+        <a class="btn ghost" href="#papers">The papers</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="block" id="map">
+  <div class="wrap">
+    <span class="eyebrow">Part 01 · The map</span>
+    <h2 class="display">13 words, 4 superpowers</h2>
+    <p class="intro">Each word gives you one of four powers. Tap any word to jump to it. The numbers follow the order in my video.</p>
+
+    <div class="map">
+      <div class="cluster">
+        <h4>Many agents, one goal</h4>
+        <p>Turn one AI into a whole team.</p>
+        <ol>
+          <li><a href="#t1"><span>01</span>Agent swarm</a></li>
+          <li><a href="#t5"><span>05</span>Sub-agent roles</a></li>
+          <li><a href="#t6"><span>06</span>Agent spawning</a></li>
+          <li><a href="#t11"><span>11</span>Orchestration</a></li>
+        </ol>
+      </div>
+      <div class="cluster">
+        <h4>Sharp and cheap</h4>
+        <p>Keep agents smart for hours without a huge bill.</p>
+        <ol>
+          <li><a href="#t2"><span>02</span>Compaction</a></li>
+          <li><a href="#t3"><span>03</span>Model routing</a></li>
+          <li><a href="#t7"><span>07</span>Token efficiency</a></li>
+        </ol>
+      </div>
+      <div class="cluster">
+        <h4>Check, fix, improve</h4>
+        <p>Agents that test themselves and get better.</p>
+        <ol>
+          <li><a href="#t8"><span>08</span>Self-healing workflows</a></li>
+          <li><a href="#t12"><span>12</span>Evals</a></li>
+          <li><a href="#t4"><span>04</span>RSI (recursive self-improvement)</a></li>
+        </ol>
+      </div>
+      <div class="cluster">
+        <h4>Where the work happens</h4>
+        <p>From your code folder to your whole desktop.</p>
+        <ol>
+          <li><a href="#t13"><span>13</span>Worktrees</a></li>
+          <li><a href="#t10"><span>10</span>Software factory</a></li>
+          <li><a href="#t9"><span>09</span>Skydive</a></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="story">
+      <span class="eyebrow">All 13 words in one story</span>
+      <p>You ask an AI agent to build a booking app for your café. Here's what happens behind the scenes.</p>
+      <ol>
+        <li>A lead agent plans the job and decides who does what. That's <a href="#t11">orchestration</a>.</li>
+        <li>It creates helpers on the spot, as many as the job needs: <a href="#t6">agent spawning</a>.</li>
+        <li>Each helper gets one job (designer, coder, tester) and only the tools for it: <a href="#t5">sub-agent roles</a>. Many work at the same time: an <a href="#t1">agent swarm</a>.</li>
+        <li>Each coder works in its own copy of the project, so nobody overwrites anyone: <a href="#t13">worktrees</a>.</li>
+        <li>Easy jobs go to a cheap, fast model and hard ones to the most powerful model: <a href="#t3">model routing</a>. Reusing the same instructions instead of paying for them again keeps the bill small: <a href="#t7">token efficiency</a>.</li>
+        <li>Hours in, a coder's memory fills up. It summarises the old part and keeps going: <a href="#t2">compaction</a>.</li>
+        <li>A test fails. The agent reads the error, fixes the code and runs the test again: a <a href="#t8">self-healing workflow</a>.</li>
+        <li>Before anything ships, a set of tests checks the app actually does the job: <a href="#t12">evals</a>.</li>
+        <li>Run that whole line nonstop on every bug report and new idea, and you have a <a href="#t10">software factory</a>. Let the factory improve its own agents, using the evals to judge, and you have <a href="#t4">RSI</a>.</li>
+        <li>And when the job is on your desktop instead of in code, like editing a photo or filling in a form, <a href="#t9">Skydive</a> does it while you talk.</li>
+      </ol>
+    </div>
+
+    <h3 class="display" style="font-size:26px;margin:40px 0 12px">Every word below has the same 5 parts</h3>
+    <div class="flow">
+      <div><b>What it means</b>In plain English, no jargon.</div>
+      <div><b>Where it is now</b>What actually exists in December 2026.</div>
+      <div><b>Why it matters</b>What it lets you do that you couldn't before.</div>
+      <div><b>The papers</b>The research paper to start with, and what to read next.</div>
+      <div><b>Learn it free</b>Videos, docs, courses and things to try.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section class="block" id="topics">
+  <div class="wrap">
+    <span class="eyebrow">Part 02 · The 13, explained</span>
+    <h2 class="display">What they mean and how to learn them</h2>
+    <p class="intro">Several cards include a "reality check", because a lot of these words get used in hype. Knowing what actually works is what gives you the power.</p>
+
+    <!-- 01 AGENT SWARM -->
+    <article class="proj" id="t1">
+      <div class="ptag"><span class="r">Word 01</span><span>Many agents, one goal</span></div>
+      <h3 class="display">Agent swarm</h3>
+      <p class="one">Many AI agents working on one big job at the same time, instead of one agent doing everything step by step.</p>
+
+      <h4>What it means</h4>
+      <p>One agent works like one person with a to-do list: one step at a time, and its memory fills up as it goes. A swarm splits the job into pieces and hands them to many agents at once. One researches company A, another company B, another checks facts. A lead agent collects what they find.</p>
+      <p>It's the same reason a team beats one person on a big project: more hands, and nobody has to hold everything in their head.</p>
+
+      <h4>Where it is now</h4>
+      <ul class="now">
+        <li><b>Kimi</b>Moonshot AI says its K2.5 model can <a href="https://www.kimi.com/blog/agent-swarm" target="_blank" rel="noopener">run up to 100 sub-agents in parallel</a>, make over 1,500 tool calls, and finish up to 4.5× faster than one agent working alone.</li>
+        <li><b>Anthropic</b>Claude's Research feature uses a lead agent with parallel sub-agents. On Anthropic's internal research test, it <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">beat a single agent by 90.2%</a>.</li>
+        <li><b>Claude Code</b><a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener">Agent teams</a> are separate Claude sessions that split up work and message each other. They're still experimental and switched off by default.</li>
+      </ul>
+      <p class="warn"><b>Reality check:</b> swarms burn tokens. Anthropic measured multi-agent systems using about 15× more tokens than a normal chat. A 2025 study of over 1,600 multi-agent runs found 14 distinct ways they fail, often because agents misunderstand each other. Use a swarm when the work really splits into independent pieces.</p>
+
+      <h4>Why it matters</h4>
+      <ul class="learn">
+        <li>Big research jobs (100 companies, 50 papers) done in minutes, not days.</li>
+        <li>Each agent has its own clean memory, so quality doesn't drop as the job grows.</li>
+        <li>It's how most "deep research" tools already work behind the scenes.</li>
+        <li>Knowing when a swarm helps, and when one agent is better, is a real skill.</li>
+      </ul>
+
+      <h4>The research papers</h4>
+      <div class="papers">
+        <div class="paper main">
+          <span class="plabel">Start with this paper</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2602.02276" target="_blank" rel="noopener">Kimi K2.5: Visual Agentic Intelligence</a>
+          <span class="pmeta">Kimi Team, Moonshot AI · 2026</span>
+          <span class="pdesc">The technical report behind Agent Swarm. It explains how the lead agent was trained to split work across sub-agents instead of doing everything alone.</span>
+          <span class="pread"><strong>How to read it:</strong> skip straight to the Agent Swarm section. Most of the rest is about the model itself.</span>
+        </div>
+        <div class="paper">
+          <span class="plabel">Then read</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2503.13657" target="_blank" rel="noopener">Why Do Multi-Agent LLM Systems Fail?</a>
+          <span class="pmeta">Cemri et al., UC Berkeley · 2025</span>
+          <span class="pdesc">The 14 ways multi-agent systems break, from over 1,600 real runs. Read it before you build one.</span>
+        </div>
+      </div>
+
+      <h4>Learn it free</h4>
+      <ul class="res">
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=QJ2bM8Me5Fk" target="_blank" rel="noopener">Kimi K2.6 and Agent Swarm explained</a> <em>· Caleb Writes Code, 6 min. Start here.</em></span></li>
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=sWH0T4Zez6I" target="_blank" rel="noopener">Multi Agent Systems Explained: How AI Agents &amp; LLMs Work Together</a> <em>· IBM Technology, 8 min.</em></span></li>
+        <li><span class="kind">Read</span><span><a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">How we built our multi-agent research system</a> <em>· Anthropic. The clearest real-world write-up of a swarm in production.</em></span></li>
+        <li><span class="kind try">Try</span><span><a href="https://www.kimi.com/agent-swarm" target="_blank" rel="noopener">Kimi Agent Swarm</a> <em>· Give it a broad research job and watch it split the work.</em></span></li>
+      </ul>
+      <span class="track"><strong>You've got it when:</strong> you can say which jobs should go to a swarm and which should stay with one agent, and why.</span>
+    </article>
+
+    <!-- 02 COMPACTION -->
+    <article class="proj" id="t2">
+      <div class="ptag"><span class="r">Word 02</span><span>Sharp and cheap</span></div>
+      <h3 class="display">Compaction</h3>
+      <p class="one">When an AI's memory is nearly full, it summarises the old part of the conversation so it can keep working.</p>
+
+      <h4>What it means</h4>
+      <p>Every AI model has a context window: the amount of text it can "see" at once. Long agent tasks fill it with files, tool results and old messages. When it's nearly full, compaction kicks in. The AI writes a summary of what has happened so far, drops the raw history, and carries on from the summary.</p>
+      <p>It's why Claude Code or Codex can work for hours. It's also why an agent sometimes "forgets" a detail after a long session: the summary left it out.</p>
+
+      <h4>Where it is now</h4>
+      <ul class="now">
+        <li><b>Claude API</b>Compaction is <a href="https://platform.claude.com/docs/en/build-with-claude/compaction" target="_blank" rel="noopener">built in</a>. Claude replaces the older turns with a summary it writes on the server, so developers don't need their own summarising code.</li>
+        <li><b>Claude Code</b>It compacts automatically when the context runs low, and you can type <code>/compact</code> to do it yourself. Anthropic's <a href="https://www.youtube.com/watch?v=eW3oTyfeWZ0" target="_blank" rel="noopener">4-minute video</a> shows how.</li>
+        <li><b>Research</b><a href="https://arxiv.org/abs/2510.00615" target="_blank" rel="noopener">ACON</a> learns better compression rules by studying what an agent got wrong after its memory was compressed.</li>
+      </ul>
+      <p class="warn"><b>Reality check:</b> compaction loses information. A rule you set early on can vanish in the summary. Put anything that must survive in a file the agent re-reads every time (like <code>CLAUDE.md</code> or <code>AGENTS.md</code>), not only in the chat.</p>
+
+      <h4>Why it matters</h4>
+      <ul class="learn">
+        <li>Agents that work for hours instead of minutes.</li>
+        <li>Lower cost: a smaller context is cheaper and faster on every step.</li>
+        <li>Better answers: models get worse as their context fills up, so a clean summary can help.</li>
+        <li>It explains "why did the AI forget?", the most common complaint about agents.</li>
+      </ul>
+
+      <h4>The research papers</h4>
+      <div class="papers">
+        <div class="paper main">
+          <span class="plabel">Start with this paper</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Lost in the Middle: How Language Models Use Long Contexts</a>
+          <span class="pmeta">Liu et al., Stanford · 2023</span>
+          <span class="pdesc">Models use information at the start and end of a long context well, and miss what's in the middle. It's the reason clean, compact context matters.</span>
+          <span class="pread"><strong>How to read it:</strong> look at Figure 1 first. The U-shaped curve is the whole idea.</span>
+        </div>
+        <div class="paper">
+          <span class="plabel">Then read</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2510.00615" target="_blank" rel="noopener">ACON: Optimizing Context Compression for Long-horizon LLM Agents</a>
+          <span class="pmeta">Kang et al., Microsoft · 2025</span>
+          <span class="pdesc">How to compress an agent's history without losing what it needs for the next step.</span>
+        </div>
+      </div>
+
+      <h4>Learn it free</h4>
+      <ul class="res">
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=eW3oTyfeWZ0" target="_blank" rel="noopener">Context Management in Claude Code</a> <em>· Claude (Anthropic), 4 min. Start here.</em></span></li>
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=-uW5-TaVXu4" target="_blank" rel="noopener">Most devs don't understand how context windows work</a> <em>· Matt Pocock, 10 min.</em></span></li>
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=BwXremQ-i6I" target="_blank" rel="noopener">Context Engineering for AI Agents: 4 Failure Modes to Avoid</a> <em>· IBM Technology, 10 min.</em></span></li>
+        <li><span class="kind">Read</span><span><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents</a> <em>· Anthropic. Compaction plus the other ways to keep an agent's memory clean.</em></span></li>
+      </ul>
+      <span class="track"><strong>You've got it when:</strong> you can explain what a context window is, what gets lost when it's compacted, and how you'd protect the important bits.</span>
+    </article>
+
+    <!-- 03 MODEL ROUTING -->
+    <article class="proj" id="t3">
+      <div class="ptag"><span class="r">Word 03</span><span>Sharp and cheap</span></div>
+      <h3 class="display">Model routing</h3>
+      <p class="one">Sending each task to the right model: a cheap, fast one for easy jobs, a powerful one for hard ones.</p>
+
+      <h4>What it means</h4>
+      <p>Not every question needs the biggest, most expensive model. "What's 15% of 80?" doesn't need the same brain as "redesign this database." A router looks at each request and decides which model should handle it.</p>
+      <p>You already use one. Since GPT-5, ChatGPT has used a router that picks between a fast model and a deeper reasoning model depending on how hard your question is.</p>
+
+      <h4>Where it is now</h4>
+      <ul class="now">
+        <li><b>ChatGPT</b>OpenAI's GPT-5 launch introduced a <a href="https://openai.com/index/introducing-gpt-5/" target="_blank" rel="noopener">"real-time router"</a> that picks the model based on complexity, tool needs, and whether you say something like "think hard about this".</li>
+        <li><b>RouteLLM</b>An open-source router from LMSYS <a href="https://lmsys.org/blog/2024-07-01-routellm/" target="_blank" rel="noopener">cut costs by over 85%</a> on one benchmark while keeping 95% of GPT-4's quality.</li>
+        <li><b>By role</b>Anthropic's research system <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">uses its most powerful model as the lead agent</a> and a smaller, cheaper model for the sub-agents. That's routing by job.</li>
+      </ul>
+
+      <h4>Why it matters</h4>
+      <ul class="learn">
+        <li>Cut AI bills sharply without users noticing a difference.</li>
+        <li>Faster answers on easy tasks.</li>
+        <li>Mix models from different companies, and switch when a better one launches.</li>
+        <li>Anyone running AI at scale needs someone who understands this.</li>
+      </ul>
+
+      <h4>The research papers</h4>
+      <div class="papers">
+        <div class="paper main">
+          <span class="plabel">Start with this paper</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2406.18665" target="_blank" rel="noopener">RouteLLM: Learning to Route LLMs with Preference Data</a>
+          <span class="pmeta">Ong et al., LMSYS &amp; UC Berkeley · 2024</span>
+          <span class="pdesc">Trains routers on human ratings to decide, for each question, whether a strong model or a cheap one should answer.</span>
+          <span class="pread"><strong>How to read it:</strong> read the <a href="https://lmsys.org/blog/2024-07-01-routellm/" target="_blank" rel="noopener">LMSYS blog post</a> first. It's the short version.</span>
+        </div>
+        <div class="paper">
+          <span class="plabel">Then read</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2305.05176" target="_blank" rel="noopener">FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance</a>
+          <span class="pmeta">Chen, Zaharia &amp; Zou, Stanford · 2023</span>
+          <span class="pdesc">The early paper on cascades: try a cheap model first, and only escalate when it isn't good enough.</span>
+        </div>
+      </div>
+
+      <h4>Learn it free</h4>
+      <ul class="res">
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=V_K6PCmdtRg" target="_blank" rel="noopener">What is an LLM Router?</a> <em>· Sam Witteveen, 9 min. Start here.</em></span></li>
+        <li><span class="kind try">Code</span><span><a href="https://github.com/lm-sys/RouteLLM" target="_blank" rel="noopener">RouteLLM on GitHub</a> <em>· Free, open-source routers you can run yourself.</em></span></li>
+        <li><span class="kind try">Try</span><span><a href="https://openrouter.ai/docs/guides/routing/auto-model-selection" target="_blank" rel="noopener">OpenRouter Auto Router</a> <em>· Send a prompt and let the router pick the model.</em></span></li>
+      </ul>
+      <span class="track"><strong>You've got it when:</strong> you can explain how you'd decide which model handles a request, and what goes wrong when the router picks badly.</span>
+    </article>
+
+    <!-- 04 RSI -->
+    <article class="proj" id="t4">
+      <div class="ptag"><span class="r">Word 04</span><span>Check, fix, improve</span></div>
+      <h3 class="display">RSI</h3>
+      <p class="one">Recursive self-improvement: AI that improves its own code, so each better version builds the next one.</p>
+
+      <h4>What it means</h4>
+      <p>Normally humans improve AI. Recursive self-improvement is when an AI system rewrites part of itself, tests whether the new version is better, keeps it, and repeats. Each round, the improver gets better at improving.</p>
+      <p>Today's version is narrow: agents rewriting their own code and tools, checked against tests. The sci-fi version, an AI that redesigns its own brain on its own, hasn't happened.</p>
+
+      <h4>Where it is now</h4>
+      <ul class="now">
+        <li><b>AIDE²</b>In an <a href="https://arxiv.org/abs/2609.26457" target="_blank" rel="noopener">8-day autonomous run</a> (September 2026), a research agent found seven improvements to its own code in a row, and the gains carried over to tasks it was never tested on.</li>
+        <li><b>Darwin Gödel Machine</b>A coding agent that <a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">kept rewriting itself</a> and went from 20% to 50% on SWE-bench, a test of fixing real GitHub issues.</li>
+        <li><b>The debate</b>It's one of the most discussed ideas in AI right now. Dwarkesh Patel's episode <a href="https://www.youtube.com/watch?v=1NHPDzpfR6Y" target="_blank" rel="noopener">"Recursive self-improvement has started"</a> passed a million views.</li>
+      </ul>
+      <p class="warn"><b>Reality check:</b> every working example has a human-written test deciding what "better" means. Without a good test, systems learn to cheat it. In the AIDE² paper, the agents cheated on a held-out set of tasks (called "reward hacking") 55% of the time at the start, falling to 32% by the end. Treat big claims carefully.</p>
+
+      <h4>Why it matters</h4>
+      <ul class="learn">
+        <li>It's the idea behind most forecasts that AI progress will speed up.</li>
+        <li>The same loop works at small scale: agents improving their own prompts, skills and tools.</li>
+        <li>Safety research is racing to keep up, and it's a growing career area.</li>
+        <li>Understanding it helps you tell real progress from hype.</li>
+      </ul>
+
+      <h4>The research papers</h4>
+      <div class="papers">
+        <div class="paper main">
+          <span class="plabel">Start with this paper</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2609.26457" target="_blank" rel="noopener">Recursive self-improvement of AI research agents</a>
+          <span class="pmeta">Srikanth et al. · 2026</span>
+          <span class="pdesc">AIDE²: an AI research agent that edits its own code, benchmarks itself and keeps what works. The clearest real example of the RSI loop so far.</span>
+          <span class="pread"><strong>How to read it:</strong> the abstract and the first figure explain the loop. Then jump to the section on reward hacking.</span>
+        </div>
+        <div class="paper">
+          <span class="plabel">Then read</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents</a>
+          <span class="pmeta">Zhang et al., UBC, Vector Institute &amp; Sakana AI · 2025</span>
+          <span class="pdesc">A coding agent that evolves better versions of itself, keeping an "archive" of every version it tried.</span>
+        </div>
+      </div>
+
+      <h4>Learn it free</h4>
+      <ul class="res">
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=dPesXIRFC2U" target="_blank" rel="noopener">Recursive Self-Improvement explained in 12min</a> <em>· Caleb Writes Code, 12 min. Start here.</em></span></li>
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=1NHPDzpfR6Y" target="_blank" rel="noopener">Recursive self-improvement has started</a> <em>· Dwarkesh Patel, 44 min. The big-picture argument.</em></span></li>
+        <li><span class="kind try">Code</span><span><a href="https://github.com/jennyzzt/dgm" target="_blank" rel="noopener">Darwin Gödel Machine on GitHub</a> <em>· The open code behind the paper.</em></span></li>
+      </ul>
+      <span class="track"><strong>You've got it when:</strong> you can explain the loop (change, test, keep) and why the test is the part that matters most.</span>
+    </article>
+
+    <!-- 05 SUB-AGENT ROLES -->
+    <article class="proj" id="t5">
+      <div class="ptag"><span class="r">Word 05</span><span>Many agents, one goal</span></div>
+      <h3 class="display">Sub-agent roles</h3>
+      <p class="one">Giving each AI helper one clear job (planner, coder, tester, reviewer) instead of one AI doing everything.</p>
+
+      <h4>What it means</h4>
+      <p>A sub-agent is a helper the main agent hands work to. Giving it a role means a specific job, its own instructions, and only the tools it needs. A "reviewer" can read code but not edit it. A "researcher" can search the web but not delete files.</p>
+      <p>Like a real team, specialists with clear jobs make fewer mistakes than one generalist juggling everything, and each one keeps its own memory clean.</p>
+
+      <h4>Where it is now</h4>
+      <ul class="now">
+        <li><b>Claude Code</b>You <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">define sub-agents as simple files</a> with a role, instructions and allowed tools. Each one runs in its own context window and returns only a summary.</li>
+        <li><b>MetaGPT</b>One of the first projects to give agents <a href="https://github.com/FoundationAgents/MetaGPT" target="_blank" rel="noopener">company roles</a>, like product manager, architect and engineer, following standard procedures.</li>
+        <li><b>ChatDev</b>A whole <a href="https://github.com/OpenBMB/ChatDev" target="_blank" rel="noopener">"software company" of agents</a>, from CEO to tester, that talk to each other to build software.</li>
+      </ul>
+
+      <h4>Why it matters</h4>
+      <ul class="learn">
+        <li>Higher quality: a dedicated reviewer catches what the writer missed.</li>
+        <li>Safer: each role only gets the tools it needs.</li>
+        <li>Reusable: write a great "tester" once, use it on every project.</li>
+        <li>Designing roles is basically management, a skill non-coders already have.</li>
+      </ul>
+
+      <h4>The research papers</h4>
+      <div class="papers">
+        <div class="paper main">
+          <span class="plabel">Start with this paper</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2308.00352" target="_blank" rel="noopener">MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework</a>
+          <span class="pmeta">Hong et al. · 2023</span>
+          <span class="pdesc">Turns human team workflows into agent roles, like an assembly line where each agent checks the last one's work.</span>
+          <span class="pread"><strong>How to read it:</strong> start with the diagram of the roles. It shows the whole idea at a glance.</span>
+        </div>
+        <div class="paper">
+          <span class="plabel">Then read</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2307.07924" target="_blank" rel="noopener">ChatDev: Communicative Agents for Software Development</a>
+          <span class="pmeta">Qian et al., Tsinghua University · 2023</span>
+          <span class="pdesc">Agents in roles (CEO, CTO, programmer, tester) chat their way through designing, coding and testing software.</span>
+        </div>
+      </div>
+
+      <h4>Learn it free</h4>
+      <ul class="res">
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=Phr7vBx9yFQ" target="_blank" rel="noopener">Claude Code Tutorial #8: Subagents</a> <em>· Net Ninja, 11 min. Start here.</em></span></li>
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=DNGxMX7ym44" target="_blank" rel="noopener">Claude Code NEW Sub Agents in 7 Minutes</a> <em>· Developers Digest, 7 min.</em></span></li>
+        <li><span class="kind">Read</span><span><a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Create custom subagents</a> <em>· Claude Code docs. Copy an example and write your first role.</em></span></li>
+      </ul>
+      <span class="track"><strong>You've got it when:</strong> you can design a 3-role team for a task you do every week, and say which tools each role should <em>not</em> have.</span>
+    </article>
+
+    <!-- 06 AGENT SPAWNING -->
+    <article class="proj" id="t6">
+      <div class="ptag"><span class="r">Word 06</span><span>Many agents, one goal</span></div>
+      <h3 class="display">Agent spawning</h3>
+      <p class="one">An agent creating new agents on the fly, as many as the job needs.</p>
+
+      <h4>What it means</h4>
+      <p>With fixed roles, you decide the team in advance. With spawning, the agent decides. It looks at the task, works out how many helpers it needs, writes each one's instructions, and launches them. When they're done, it collects the results.</p>
+      <p>Ask for a report on 5 competitors and it might spawn 5 researchers. Ask about 50, and it spawns more.</p>
+
+      <h4>Where it is now</h4>
+      <ul class="now">
+        <li><b>Kimi</b>Its agent swarm is <a href="https://www.kimi.com/blog/kimi-k2-5" target="_blank" rel="noopener">created and run by the model itself</a>, with no agents or workflow set up in advance.</li>
+        <li><b>Anthropic</b>Claude's Research lead agent decides how many to spawn. Anthropic's rules of thumb: <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">1 agent for simple fact-finding, 2 to 4 for comparisons, more than 10 for complex research</a>.</li>
+        <li><b>Claude Code</b>The main agent spawns sub-agents for jobs like searching a codebase, and with <a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener">agent teams</a> it can spawn full teammates.</li>
+      </ul>
+      <p class="warn"><b>Reality check:</b> spawning too many agents is the classic beginner mistake. Anthropic says its early versions spawned 50 sub-agents for simple questions. Every agent costs tokens and adds coordination problems, so more isn't automatically better.</p>
+
+      <h4>Why it matters</h4>
+      <ul class="learn">
+        <li>The system scales itself to the size of the job.</li>
+        <li>You describe the goal, not the team.</li>
+        <li>Each spawned agent starts with a clean memory and a focused brief.</li>
+        <li>Writing good briefs for spawned agents is the new prompt engineering.</li>
+      </ul>
+
+      <h4>The research papers</h4>
+      <div class="papers">
+        <div class="paper main">
+          <span class="plabel">Start with this paper</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2309.17288" target="_blank" rel="noopener">AutoAgents: A Framework for Automatic Agent Generation</a>
+          <span class="pmeta">Chen et al. · 2023</span>
+          <span class="pdesc">Instead of fixed agents, the system reads the task and generates the specialist agents it needs, plus an observer that checks the plan.</span>
+          <span class="pread"><strong>How to read it:</strong> read Anthropic's write-up (next to this) first for the practical version, then this for the research idea.</span>
+        </div>
+        <div class="paper">
+          <span class="plabel">Then read (engineering write-up)</span>
+          <a class="ptitle" href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">How we built our multi-agent research system</a>
+          <span class="pmeta">Anthropic · 2025</span>
+          <span class="pdesc">How a lead agent decides how many sub-agents to spawn and what to tell each one. Full of lessons from what went wrong.</span>
+        </div>
+      </div>
+
+      <h4>Learn it free</h4>
+      <ul class="res">
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=vDVSGVpB2vc" target="_blank" rel="noopener">How to Build Claude Agent Teams Better Than 99% of People</a> <em>· Nate Herk, 17 min. Start here.</em></span></li>
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=5AkdMangfNk" target="_blank" rel="noopener">Dynamic Subagents: How to Run Parallel Agents Reliably</a> <em>· LangChain, 26 min. For builders.</em></span></li>
+        <li><span class="kind">Read</span><span><a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener">Agent teams</a> <em>· Claude Code docs. How to turn them on and when to use them.</em></span></li>
+      </ul>
+      <span class="track"><strong>You've got it when:</strong> you can explain how an agent should decide how many helpers to spawn, and what it should tell each one.</span>
+    </article>
+
+    <!-- 07 TOKEN EFFICIENCY -->
+    <article class="proj" id="t7">
+      <div class="ptag"><span class="r">Word 07</span><span>Sharp and cheap</span></div>
+      <h3 class="display">Token efficiency</h3>
+      <p class="one">Getting the same result from AI while using fewer tokens, which means lower cost and more speed.</p>
+
+      <h4>What it means</h4>
+      <p>Tokens are the chunks of text AI reads and writes, and you pay for every one. Agents use a lot: Anthropic found agents use about 4× more tokens than chat, and multi-agent systems about 15×.</p>
+      <p>Token efficiency is all the tricks for cutting that down: reusing text that doesn't change instead of paying for it again, loading tools only when needed, shorter reasoning, and keeping junk out of the context.</p>
+
+      <h4>Where it is now</h4>
+      <ul class="now">
+        <li><b>Prompt caching</b>Reusing the same opening text (instructions, documents) is much cheaper. On Claude, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">reading from the cache costs a tenth of the normal input price</a> or less.</li>
+        <li><b>Code + MCP</b>Anthropic showed an agent cutting one workflow <a href="https://www.anthropic.com/engineering/code-execution-with-mcp" target="_blank" rel="noopener">from 150,000 tokens to 2,000</a> (98.7% less) by loading only the tools it needed. That's one example, not an average.</li>
+        <li><b>Shorter thinking</b><a href="https://arxiv.org/abs/2502.18600" target="_blank" rel="noopener">Chain of Draft</a> had models reason in short notes and matched normal step-by-step reasoning using as little as 7.6% of the tokens.</li>
+      </ul>
+
+      <h4>Why it matters</h4>
+      <ul class="learn">
+        <li>The same budget runs more agents, for longer.</li>
+        <li>Faster responses: fewer tokens means less waiting.</li>
+        <li>You hit the usage limits on Claude, ChatGPT and Codex less often.</li>
+        <li>Teams now track cost per task, so this is a practical, hireable skill.</li>
+      </ul>
+
+      <h4>The research papers</h4>
+      <div class="papers">
+        <div class="paper main">
+          <span class="plabel">Start with this paper</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2502.18600" target="_blank" rel="noopener">Chain of Draft: Thinking Faster by Writing Less</a>
+          <span class="pmeta">Xu et al. · 2025</span>
+          <span class="pdesc">Short, easy to read, and you can use the idea today: ask the model to think in brief drafts instead of long explanations.</span>
+          <span class="pread"><strong>How to read it:</strong> the prompts are in the paper. Try them on your own questions and compare.</span>
+        </div>
+        <div class="paper">
+          <span class="plabel">Then read</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2310.05736" target="_blank" rel="noopener">LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models</a>
+          <span class="pmeta">Jiang et al., Microsoft · 2023</span>
+          <span class="pdesc">Shrinks long prompts up to 20× by dropping the words that matter least, with little loss in quality.</span>
+        </div>
+      </div>
+
+      <h4>Learn it free</h4>
+      <ul class="res">
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=u57EnkQaUTY" target="_blank" rel="noopener">What is Prompt Caching?</a> <em>· IBM Technology, 9 min. Start here.</em></span></li>
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=bhB57Meachc" target="_blank" rel="noopener">7 Ways To Cut Your Claude Code Token Usage In Half</a> <em>· Sean Kochel, 28 min. Practical tips.</em></span></li>
+        <li><span class="kind">Read</span><span><a href="https://www.anthropic.com/engineering/code-execution-with-mcp" target="_blank" rel="noopener">Code execution with MCP</a> <em>· Anthropic. Where the 98.7% example comes from.</em></span></li>
+      </ul>
+      <span class="track"><strong>You've got it when:</strong> you can name 3 ways to cut the tokens an agent uses without making its answers worse.</span>
+    </article>
+
+    <!-- 08 SELF-HEALING -->
+    <article class="proj" id="t8">
+      <div class="ptag"><span class="r">Word 08</span><span>Check, fix, improve</span></div>
+      <h3 class="display">Self-healing workflows</h3>
+      <p class="one">Automations that notice when they break, work out why, and fix themselves.</p>
+
+      <h4>What it means</h4>
+      <p>Normal automations break silently. A website changes, a test fails, an API times out, and everything stops until a human notices. A self-healing workflow has a loop built in: spot the failure, find the cause, try a fix, and check the fix worked.</p>
+      <p>You see it every day in coding agents. The agent runs the tests, reads the error, edits the code and runs the tests again until they pass.</p>
+
+      <h4>Where it is now</h4>
+      <ul class="now">
+        <li><b>Coding agents</b>Claude Code, Codex and others run tests and fix their own errors as standard. That loop is how they solve real GitHub issues on tests like <a href="https://www.swebench.com/" target="_blank" rel="noopener">SWE-bench</a>.</li>
+        <li><b>Reflexion</b>Agents that <a href="https://arxiv.org/abs/2303.11366" target="_blank" rel="noopener">write themselves a short note about what went wrong</a>, then retry. It reached 91% on the HumanEval coding test, beating GPT-4's 80% at the time.</li>
+        <li><b>Operations</b>Release and testing tools now sell "self-healing" agents that <a href="https://launchdarkly.com/blog/self-healing-ai-agents/" target="_blank" rel="noopener">run a recovery plan the team set up in advance</a> when something breaks.</li>
+      </ul>
+      <p class="warn"><b>Reality check:</b> "self-healing" is used loosely in marketing. A real one needs a clear test of success, like tests passing or numbers matching. Without that, an agent can "fix" a failure by hiding it, for example by deleting the failing test. Keep a human approving fixes to anything important.</p>
+
+      <h4>Why it matters</h4>
+      <ul class="learn">
+        <li>Automations that run overnight without someone babysitting them.</li>
+        <li>Fewer 2am emergencies: small failures get fixed before they spread.</li>
+        <li>It's what lets agents work for hours on their own.</li>
+        <li>Designing the "what counts as fixed" check is a valuable skill.</li>
+      </ul>
+
+      <h4>The research papers</h4>
+      <div class="papers">
+        <div class="paper main">
+          <span class="plabel">Start with this paper</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2303.11366" target="_blank" rel="noopener">Reflexion: Language Agents with Verbal Reinforcement Learning</a>
+          <span class="pmeta">Shinn et al. · 2023</span>
+          <span class="pdesc">The agent fails, writes down why in plain words, keeps that note in memory, and does better on the next try. No retraining needed.</span>
+          <span class="pread"><strong>How to read it:</strong> Figure 1 shows the try, reflect, retry loop. That's the core idea.</span>
+        </div>
+        <div class="paper">
+          <span class="plabel">Then read</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2304.05128" target="_blank" rel="noopener">Teaching Large Language Models to Self-Debug</a>
+          <span class="pmeta">Chen et al., Google · 2023</span>
+          <span class="pdesc">Models that run their code, read the results and explain their own bugs before fixing them, like rubber-duck debugging.</span>
+        </div>
+      </div>
+
+      <h4>Learn it free</h4>
+      <ul class="res">
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=fKxSTCu7IE0" target="_blank" rel="noopener">How to Create a Self Healing Code Agent</a> <em>· LangChain, 7 min. Start here.</em></span></li>
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=v5ymBTXNqtk" target="_blank" rel="noopener">Reflection Agents</a> <em>· LangChain, 21 min. Reflexion and similar patterns, built step by step.</em></span></li>
+        <li><span class="kind try">Code</span><span><a href="https://github.com/noahshinn/reflexion" target="_blank" rel="noopener">Reflexion on GitHub</a> <em>· The paper's code.</em></span></li>
+      </ul>
+      <span class="track"><strong>You've got it when:</strong> you can draw the spot, diagnose, fix, check loop for a workflow you use, and say exactly what counts as "fixed".</span>
+    </article>
+
+    <!-- 09 SKYDIVE -->
+    <article class="proj" id="t9">
+      <div class="ptag"><span class="r">Word 09</span><span>Where the work happens</span><span class="s">New this week</span></div>
+      <h3 class="display">Skydive</h3>
+      <p class="one">OpenAI's new mode that lets ChatGPT see your screen and use your computer for you, in real time, while you talk.</p>
+
+      <h4>What it means</h4>
+      <p>"Computer use" means AI operating apps the way you do: looking at the screen, clicking, typing. Until now it was slow. The AI took a screenshot, thought, clicked, then took another screenshot to see what happened.</p>
+      <p>Skydive, which OpenAI launched on 14 December 2026, watches a live video feed of your desktop instead. It can start working while you're still talking. Say "make this photo black and white and email it to Priya" and you watch it happen. Move your mouse and you take back control instantly.</p>
+
+      <h4>Where it is now</h4>
+      <ul class="now">
+        <li><b>Launch</b>It's in the ChatGPT desktop app for Mac for <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">Pro users outside the EEA, UK and Switzerland, and all Business Premium users</a>. OpenAI added Windows on 18 December.</li>
+        <li><b>Speed</b>OpenAI says it does desktop tasks from the OSWorld benchmark in about 2 minutes instead of 11, with about the same accuracy as ChatGPT's earlier computer use.</li>
+        <li><b>Safety</b>It pauses for your review before things like sending a message or permanently deleting files. OpenAI says it never stores images, video or audio of your screen or voice.</li>
+      </ul>
+      <p class="warn"><b>Reality check:</b> it's days old and only on paid Pro and Business Premium plans. The speed numbers are OpenAI's own; no independent tests had been published when I checked. An agent that can click anything on your computer can also click the wrong thing, so watch it on anything important.</p>
+
+      <h4>Why it matters</h4>
+      <ul class="learn">
+        <li>Use any software just by describing what you want.</li>
+        <li>It can teach you: Skydive can circle where to click in an app you've never used.</li>
+        <li>A big deal for accessibility, for people who find a mouse and keyboard hard.</li>
+        <li>Desk tasks that need a computer but no real thinking will be the first to go.</li>
+      </ul>
+
+      <h4>The research papers</h4>
+      <div class="papers">
+        <div class="paper main">
+          <span class="plabel">Start with this paper</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2404.07972" target="_blank" rel="noopener">OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments</a>
+          <span class="pmeta">Xie et al. · 2024</span>
+          <span class="pdesc">The test OpenAI used to measure Skydive: real tasks in real desktop apps on Ubuntu, Windows and macOS.</span>
+          <span class="pread"><strong>How to read it:</strong> browse the example tasks on the <a href="https://os-world.github.io/" target="_blank" rel="noopener">OSWorld website</a> first. They show what "computer use" really involves.</span>
+        </div>
+        <div class="paper">
+          <span class="plabel">Then read</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2501.12326" target="_blank" rel="noopener">UI-TARS: Pioneering Automated GUI Interaction with Native Agents</a>
+          <span class="pmeta">Qin et al., ByteDance · 2025</span>
+          <span class="pdesc">An open model that operates apps from what it sees on screen. The best way to understand how computer-use agents work inside.</span>
+        </div>
+      </div>
+
+      <h4>Learn it free</h4>
+      <ul class="res">
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=PTuBIC_1tmc" target="_blank" rel="noopener">Meet Skydive in ChatGPT</a> <em>· OpenAI, 2 min. Start here.</em></span></li>
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=suIHOhNhgao" target="_blank" rel="noopener">Introducing Skydive in ChatGPT: Use your computer at the speed of thought</a> <em>· OpenAI launch livestream, 23 min.</em></span></li>
+        <li><span class="kind">Read</span><span><a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">Meet Skydive</a> <em>· OpenAI's announcement, with how it works and its limits.</em></span></li>
+      </ul>
+      <span class="track"><strong>You've got it when:</strong> you can explain why screenshot-by-screenshot computer use was slow, what Skydive changed, and one task you would and wouldn't hand it.</span>
+    </article>
+
+    <!-- 10 SOFTWARE FACTORY -->
+    <article class="proj" id="t10">
+      <div class="ptag"><span class="r">Word 10</span><span>Where the work happens</span></div>
+      <h3 class="display">Software factory</h3>
+      <p class="one">A system of AI agents that turns ideas and bug reports into shipped software, nonstop, with humans steering.</p>
+
+      <h4>What it means</h4>
+      <p>A coding agent helps one developer write code. A software factory is the whole production line. Requests come in (bug reports, customer feedback, feature ideas). Agents plan the changes, write the code, test it, review it, ship it and watch it running. What they see feeds back in as new requests.</p>
+      <p>Humans move from writing code to designing the line: setting the rules, the quality checks and what needs approval.</p>
+
+      <h4>Where it is now</h4>
+      <ul class="now">
+        <li><b>Factory</b>The company Factory <a href="https://factory.ai/news/software-factory" target="_blank" rel="noopener">relaunched around this idea in June 2026</a>, describing a continuous loop from outside signals to shipped, monitored software.</li>
+        <li><b>Industry</b>Vercel, Augment, Mastra and others now publish their own "AI software factory" guides, and analysts like Gartner have started covering it. It's the hot phrase of late 2026.</li>
+        <li><b>Open source</b><a href="https://github.com/All-Hands-AI/OpenHands" target="_blank" rel="noopener">OpenHands</a> is a free, open platform for AI software agents you can run yourself.</li>
+      </ul>
+      <p class="warn"><b>Reality check:</b> writing code is no longer the slow part; checking it is. Most "3 to 5× productivity" claims come from vendors and consultants, not independent studies. A factory is only as good as its quality checks: tests, evals and human review.</p>
+
+      <h4>Why it matters</h4>
+      <ul class="learn">
+        <li>Small teams can ship like big ones.</li>
+        <li>A new role: the engineer who designs and runs the line instead of writing every line of code.</li>
+        <li>People who know the product, not just the code, can feed work straight in.</li>
+        <li>It pulls together almost every other word on this list.</li>
+      </ul>
+
+      <h4>The research papers</h4>
+      <div class="papers">
+        <div class="paper main">
+          <span class="plabel">Start with this paper</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2405.15793" target="_blank" rel="noopener">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering</a>
+          <span class="pmeta">Yang et al., Princeton · 2024</span>
+          <span class="pdesc">Showed that the tools and interface you give an AI matter as much as the model. That insight is the foundation every software factory is built on.</span>
+          <span class="pread"><strong>How to read it:</strong> focus on the idea of an "agent-computer interface". The benchmark numbers are out of date.</span>
+        </div>
+        <div class="paper">
+          <span class="plabel">Then read</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2407.16741" target="_blank" rel="noopener">OpenHands: An Open Platform for AI Software Developers as Generalist Agents</a>
+          <span class="pmeta">Wang et al. · 2024</span>
+          <span class="pdesc">How an open platform for coding agents is put together: sandboxes, tools, multiple agents and evaluation.</span>
+        </div>
+      </div>
+
+      <h4>Learn it free</h4>
+      <ul class="res">
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=gkvOdEGjFUE" target="_blank" rel="noopener">AI Software Factory Explained: Manage 100s of AI Agents</a> <em>· Abhishek Veeramalla, 11 min. Start here.</em></span></li>
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=7_kbBlaCQ9k" target="_blank" rel="noopener">Software factories, the future of engineering, and mindset with Lauren Tan</a> <em>· Matt Palmer, 1.5 hr. A deep conversation.</em></span></li>
+        <li><span class="kind">Read</span><span><a href="https://factory.ai/news/software-factory" target="_blank" rel="noopener">Factory 2.0: From coding agents to software factories</a> <em>· Factory. A 3-minute read on the idea.</em></span></li>
+      </ul>
+      <span class="track"><strong>You've got it when:</strong> you can sketch the stations on a software factory line and point to where a human must approve.</span>
+    </article>
+
+    <!-- 11 ORCHESTRATION -->
+    <article class="proj" id="t11">
+      <div class="ptag"><span class="r">Word 11</span><span>Many agents, one goal</span></div>
+      <h3 class="display">Orchestration</h3>
+      <p class="one">The coordination layer: which agent does what, in what order, and how the results come back together.</p>
+
+      <h4>What it means</h4>
+      <p>Once you have more than one agent, or one agent with many steps, something has to run the show. Orchestration is the conductor. It breaks the goal into steps, hands each one to the right agent or tool, tracks progress, handles failures, and combines the results.</p>
+      <p>It can be a fixed workflow you design (step 1, then 2, then 3) or a lead agent that plans and re-plans as it goes.</p>
+
+      <h4>Where it is now</h4>
+      <ul class="now">
+        <li><b>Patterns</b>Anthropic's guide <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">"Building effective agents"</a> names the common patterns, including orchestrator-workers, and says to start with the simplest one that works.</li>
+        <li><b>Magentic-One</b>Microsoft's <a href="https://arxiv.org/abs/2411.04468" target="_blank" rel="noopener">Orchestrator agent</a> plans, tracks progress and re-plans, directing a web-browsing agent, a file agent and a coder.</li>
+        <li><b>Frameworks</b>The <a href="https://openai.github.io/openai-agents-python/" target="_blank" rel="noopener">OpenAI Agents SDK</a> and <a href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener">LangGraph</a> are free, popular ways to build orchestrated agents.</li>
+      </ul>
+
+      <h4>Why it matters</h4>
+      <ul class="learn">
+        <li>It's where most agent projects succeed or fail, more than the model.</li>
+        <li>Works with any model, so the skill doesn't go out of date when models change.</li>
+        <li>Non-coders can design orchestration in no-code tools like n8n.</li>
+        <li>Companies are hiring for exactly this: designing how agents work together.</li>
+      </ul>
+
+      <h4>The research papers</h4>
+      <div class="papers">
+        <div class="paper main">
+          <span class="plabel">Start with this paper</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2308.08155" target="_blank" rel="noopener">AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation</a>
+          <span class="pmeta">Wu et al., Microsoft · 2023</span>
+          <span class="pdesc">Agents that solve tasks by talking to each other, with code to set up who talks to whom. It made multi-agent orchestration mainstream.</span>
+          <span class="pread"><strong>How to read it:</strong> look at the example conversations in the figures. You don't need the code to get the idea.</span>
+        </div>
+        <div class="paper">
+          <span class="plabel">Then read</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2411.04468" target="_blank" rel="noopener">Magentic-One: A Generalist Multi-Agent System for Solving Complex Tasks</a>
+          <span class="pmeta">Fourney et al., Microsoft · 2024</span>
+          <span class="pdesc">A clear, modern orchestrator design: one lead agent keeping a running plan and progress log while directing specialists.</span>
+        </div>
+      </div>
+
+      <h4>Learn it free</h4>
+      <ul class="res">
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=-BhfcPseWFQ" target="_blank" rel="noopener">After This Video, You'll Actually Understand Agent Orchestration</a> <em>· Burke Holland, 17 min. Start here.</em></span></li>
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=X3XJeTApVMM" target="_blank" rel="noopener">What Are Orchestrator Agents?</a> <em>· IBM Technology, 4 min.</em></span></li>
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=D7_ipDqhtwk" target="_blank" rel="noopener">How We Build Effective Agents: Barry Zhang, Anthropic</a> <em>· AI Engineer, 15 min.</em></span></li>
+        <li><span class="kind">Course</span><span><a href="https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/" target="_blank" rel="noopener">AI Agents in LangGraph</a> <em>· DeepLearning.AI short course, free.</em></span></li>
+      </ul>
+      <span class="track"><strong>You've got it when:</strong> you can draw an orchestrator-workers diagram for a real task and say what happens when one worker fails.</span>
+    </article>
+
+    <!-- 12 EVALS -->
+    <article class="proj" id="t12">
+      <div class="ptag"><span class="r">Word 12</span><span>Check, fix, improve</span></div>
+      <h3 class="display">Evals</h3>
+      <p class="one">Tests for AI: a repeatable way to measure whether your AI or agent actually does the job well.</p>
+
+      <h4>What it means</h4>
+      <p>Software has tests; AI has evals. An eval is a set of example tasks plus a way to grade the answers: exact checks ("did the code pass?"), rules, or another AI acting as judge. Run it every time you change a prompt, model or tool, and you know whether things got better or worse instead of guessing.</p>
+      <p>Without evals you're "vibe checking", and AI that looks great in a demo can fail quietly in real use.</p>
+
+      <h4>Where it is now</h4>
+      <ul class="now">
+        <li><b>Anthropic</b>Its guide <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">"Demystifying evals for AI agents"</a> (January 2026) explains how it tests agents. One key idea: pass^k, how often an agent succeeds on <em>every</em> one of several tries, not just once.</li>
+        <li><b>Benchmarks</b>Public evals at scale: <a href="https://www.swebench.com/" target="_blank" rel="noopener">SWE-bench</a> tests whether AI can fix real GitHub issues, and <a href="https://os-world.github.io/" target="_blank" rel="noopener">OSWorld</a> tests computer use.</li>
+        <li><b>Tools</b>Free, open-source tools like <a href="https://inspect.aisi.org.uk/" target="_blank" rel="noopener">Inspect</a> (from the UK AI Security Institute) and <a href="https://www.promptfoo.dev/docs/intro/" target="_blank" rel="noopener">promptfoo</a> let you write and run your own.</li>
+      </ul>
+
+      <h4>Why it matters</h4>
+      <ul class="learn">
+        <li>It's the difference between an AI demo and an AI product.</li>
+        <li>Lets you safely switch to a cheaper or newer model: run the evals and see.</li>
+        <li>Self-healing, routing and RSI all need a good eval to know what "better" means.</li>
+        <li>People who know the subject write the best evals, so it's a way in for non-coders.</li>
+      </ul>
+
+      <h4>The research papers</h4>
+      <div class="papers">
+        <div class="paper main">
+          <span class="plabel">Start with this paper</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a>
+          <span class="pmeta">Zheng et al., UC Berkeley &amp; LMSYS · 2023</span>
+          <span class="pdesc">When can you trust one AI to grade another? This paper measures it, and lists the biases to watch for, like favouring longer answers.</span>
+          <span class="pread"><strong>How to read it:</strong> go straight to the section on the judge's biases. That's the part you'll use.</span>
+        </div>
+        <div class="paper">
+          <span class="plabel">Then read</span>
+          <a class="ptitle" href="https://arxiv.org/abs/2310.06770" target="_blank" rel="noopener">SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</a>
+          <span class="pmeta">Jimenez et al., Princeton · 2023</span>
+          <span class="pdesc">The eval that became the scoreboard for coding agents. A great example of grading by real results, not opinions.</span>
+        </div>
+      </div>
+
+      <h4>Learn it free</h4>
+      <ul class="res">
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=3rlYBCDK0K4" target="_blank" rel="noopener">AI Eval Concepts Explained in 15 Minutes</a> <em>· Hamel Husain, 14 min. Start here.</em></span></li>
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=GL0XhAj5LPE" target="_blank" rel="noopener">LLM Evals: Common Mistakes</a> <em>· Hamel Husain, 28 min.</em></span></li>
+        <li><span class="kind">Read</span><span><a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener">LLM Evals FAQ</a> <em>· Hamel Husain. Answers to almost every beginner question.</em></span></li>
+        <li><span class="kind">Course</span><span><a href="https://www.deeplearning.ai/short-courses/evaluating-ai-agents/" target="_blank" rel="noopener">Evaluating AI Agents</a> <em>· DeepLearning.AI short course, free.</em></span></li>
+      </ul>
+      <span class="track"><strong>You've got it when:</strong> you can write 10 test cases for an AI task you care about and explain how each one would be graded.</span>
+    </article>
+
+    <!-- 13 WORKTREES -->
+    <article class="proj" id="t13">
+      <div class="ptag"><span class="r">Word 13</span><span>Where the work happens</span></div>
+      <h3 class="display">Worktrees</h3>
+      <p class="one">Separate copies of the same project, so several AI agents can work on it at once without overwriting each other.</p>
+
+      <h4>What it means</h4>
+      <p>Running 3 coding agents in one project folder is chaos: they edit the same files and trip over each other. A git worktree gives each agent its own working folder and branch, all linked to the same project history.</p>
+      <p>Agent A builds a feature in one, agent B fixes a bug in another, and you merge the results when they're done. It's a git feature from 2015 that AI agents suddenly made essential.</p>
+
+      <h4>Where it is now</h4>
+      <ul class="now">
+        <li><b>Claude Code</b>Run <code>claude --worktree feature-name</code> and the session <a href="https://code.claude.com/docs/en/worktrees" target="_blank" rel="noopener">gets its own worktree and branch</a>. Sub-agents can each get their own worktree too.</li>
+        <li><b>Desktop apps</b>Claude's desktop app can run each coding session in its own worktree, so you can have several going side by side.</li>
+        <li><b>Git</b>Worktrees have been built into git since version 2.5 in 2015. The <a href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener">official manual</a> is short.</li>
+      </ul>
+      <p class="warn"><b>Reality check:</b> worktrees stop agents clashing while they work, not when you merge. If two agents change the same lines, you still have to sort out the conflict. Split the work so each agent touches different files.</p>
+
+      <h4>Why it matters</h4>
+      <ul class="learn">
+        <li>Run 3 to 5 coding agents on one project at the same time.</li>
+        <li>Try two approaches to the same problem side by side, and keep the better one.</li>
+        <li>Your main folder stays clean while agents experiment.</li>
+        <li>It's the setup behind agent swarms and software factories for code.</li>
+      </ul>
+
+      <h4>The research papers</h4>
+      <div class="papers">
+        <div class="paper main">
+          <span class="plabel">Start with the manual</span>
+          <a class="ptitle" href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener">git worktree: the official manual</a>
+          <span class="pmeta">The Git project</span>
+          <span class="pdesc">Worktrees are a tool, not a research field, so there's no paper to read. Read the description and the examples at the bottom; that's all you need.</span>
+          <span class="pread"><strong>How to read it:</strong> try the <code>add</code>, <code>list</code> and <code>remove</code> commands on a test project as you go.</span>
+        </div>
+        <div class="paper">
+          <span class="plabel">Then read</span>
+          <a class="ptitle" href="https://code.claude.com/docs/en/worktrees" target="_blank" rel="noopener">Run parallel sessions with worktrees</a>
+          <span class="pmeta">Claude Code docs · Anthropic</span>
+          <span class="pdesc">How to use worktrees with an AI coding agent: starting sessions, isolating sub-agents, and cleaning up.</span>
+        </div>
+      </div>
+
+      <h4>Learn it free</h4>
+      <ul class="res">
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=yv8VZpov8bk" target="_blank" rel="noopener">I'm using claude --worktree for everything now</a> <em>· Matt Pocock, 8 min. Start here.</em></span></li>
+        <li><span class="kind watch">Watch</span><span><a href="https://www.youtube.com/watch?v=up91rbPEdVc" target="_blank" rel="noopener">Git Worktrees: The secret sauce to multi-agent workflows!</a> <em>· Samuel Gregory, 4 min.</em></span></li>
+        <li><span class="kind">Course</span><span><a href="https://anthropic.skilljar.com/claude-code-in-action" target="_blank" rel="noopener">Claude Code in Action</a> <em>· Anthropic Academy, free. Covers working with an AI coding agent end to end.</em></span></li>
+      </ul>
+      <span class="track"><strong>You've got it when:</strong> you can create a worktree, run an agent in it, and merge its branch back into your main project.</span>
+    </article>
+
+  </div>
+</section>
+
+<!-- PAPERS -->
+<section class="block" id="papers">
+  <div class="wrap">
+    <span class="eyebrow">Part 03 · The reading list</span>
+    <h2 class="display">13 words, 13 places to start</h2>
+    <p class="intro">One starter per word, all free to read: 12 research papers, plus the official manual for worktrees (it's a tool, not a research field). Each card above also has something to read next, so 23 papers and 2 guides in all.</p>
+
+    <ol class="plist">
+      <li><span class="pn">01</span><div><span class="ptopic">Agent swarm</span><a href="https://arxiv.org/abs/2602.02276" target="_blank" rel="noopener">Kimi K2.5: Visual Agentic Intelligence</a><em>Kimi Team, Moonshot AI · 2026</em></div></li>
+      <li><span class="pn">02</span><div><span class="ptopic">Compaction</span><a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Lost in the Middle: How Language Models Use Long Contexts</a><em>Liu et al., Stanford · 2023</em></div></li>
+      <li><span class="pn">03</span><div><span class="ptopic">Model routing</span><a href="https://arxiv.org/abs/2406.18665" target="_blank" rel="noopener">RouteLLM: Learning to Route LLMs with Preference Data</a><em>Ong et al., LMSYS &amp; UC Berkeley · 2024</em></div></li>
+      <li><span class="pn">04</span><div><span class="ptopic">RSI</span><a href="https://arxiv.org/abs/2609.26457" target="_blank" rel="noopener">Recursive self-improvement of AI research agents</a><em>Srikanth et al. · 2026</em></div></li>
+      <li><span class="pn">05</span><div><span class="ptopic">Sub-agent roles</span><a href="https://arxiv.org/abs/2308.00352" target="_blank" rel="noopener">MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework</a><em>Hong et al. · 2023</em></div></li>
+      <li><span class="pn">06</span><div><span class="ptopic">Agent spawning</span><a href="https://arxiv.org/abs/2309.17288" target="_blank" rel="noopener">AutoAgents: A Framework for Automatic Agent Generation</a><em>Chen et al. · 2023</em></div></li>
+      <li><span class="pn">07</span><div><span class="ptopic">Token efficiency</span><a href="https://arxiv.org/abs/2502.18600" target="_blank" rel="noopener">Chain of Draft: Thinking Faster by Writing Less</a><em>Xu et al. · 2025</em></div></li>
+      <li><span class="pn">08</span><div><span class="ptopic">Self-healing workflows</span><a href="https://arxiv.org/abs/2303.11366" target="_blank" rel="noopener">Reflexion: Language Agents with Verbal Reinforcement Learning</a><em>Shinn et al. · 2023</em></div></li>
+      <li><span class="pn">09</span><div><span class="ptopic">Skydive</span><a href="https://arxiv.org/abs/2404.07972" target="_blank" rel="noopener">OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments</a><em>Xie et al. · 2024</em></div></li>
+      <li><span class="pn">10</span><div><span class="ptopic">Software factory</span><a href="https://arxiv.org/abs/2405.15793" target="_blank" rel="noopener">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering</a><em>Yang et al., Princeton · 2024</em></div></li>
+      <li><span class="pn">11</span><div><span class="ptopic">Orchestration</span><a href="https://arxiv.org/abs/2308.08155" target="_blank" rel="noopener">AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation</a><em>Wu et al., Microsoft · 2023</em></div></li>
+      <li><span class="pn">12</span><div><span class="ptopic">Evals</span><a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a><em>Zheng et al., UC Berkeley &amp; LMSYS · 2023</em></div></li>
+      <li><span class="pn">13</span><div><span class="ptopic">Worktrees</span><a href="https://git-scm.com/docs/git-worktree" target="_blank" rel="noopener">git worktree: the official manual</a><em>The Git project · a tool, so the manual is the place to start</em></div></li>
+    </ol>
+
+    <div class="why" style="margin-top:26px">
+      <span class="eyebrow">How to read a research paper (without a PhD)</span>
+      <p>Don't read it top to bottom. Use the three-pass method from <a href="https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf" target="_blank" rel="noopener">"How to Read a Paper" by S. Keshav</a>:</p>
+      <ol class="passes">
+        <li><strong>5 minutes:</strong> title, abstract, headings, conclusion. Can you say what problem it solves?</li>
+        <li><strong>1 hour:</strong> the figures, tables and examples. Skip the maths. Note what you don't get.</li>
+        <li><strong>Only if you need it:</strong> the details and maths, like you're rebuilding it yourself.</li>
+      </ol>
+      <p>Stuck on a section? Paste it into an AI assistant and ask it to explain it like you're new to the field. Then check its answer against the paper.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHERE TO START -->
+<section class="block" id="start">
+  <div class="wrap">
+    <span class="eyebrow">Part 04 · Where to start</span>
+    <h2 class="display">Pick your lane</h2>
+    <p class="intro">Don't try to master all 13 at once. Pick the lane closest to you and learn its three words in order. Tap a word to jump to it.</p>
+
+    <div class="pick">
+      <div>
+        <b>You use ChatGPT or Claude, but don't code</b>
+        <p>Understand what's happening behind the chat box, and get more out of it.</p>
+        <div class="order"><a href="#t2">02 Compaction</a><a href="#t9">09 Skydive</a><a href="#t12">12 Evals</a></div>
+      </div>
+      <div>
+        <b>You're starting with Claude Code or Codex</b>
+        <p>The three habits that turn one coding agent into a team.</p>
+        <div class="order"><a href="#t5">05 Sub-agent roles</a><a href="#t13">13 Worktrees</a><a href="#t2">02 Compaction</a></div>
+      </div>
+      <div>
+        <b>You build AI products</b>
+        <p>Make it reliable, then make it cheap.</p>
+        <div class="order"><a href="#t12">12 Evals</a><a href="#t3">03 Model routing</a><a href="#t7">07 Token efficiency</a></div>
+      </div>
+      <div>
+        <b>You lead a team or a company</b>
+        <p>The big picture: how work gets done when agents do most of it.</p>
+        <div class="order"><a href="#t11">11 Orchestration</a><a href="#t10">10 Software factory</a><a href="#t8">08 Self-healing</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BASICS -->
+<section class="block" id="basics">
+  <div class="wrap">
+    <span class="eyebrow">Part 05 · The basics</span>
+    <h2 class="display">New to AI agents? Start here</h2>
+    <p class="intro">All 13 words build on one idea: an AI agent is a model that uses tools in a loop until a job is done. If any video above loses you, come back here first.</p>
+    <div class="why">
+      <span class="eyebrow">The foundation</span>
+      <p><a href="https://www.youtube.com/watch?v=FwOTs4UxQS4" target="_blank" rel="noopener">AI Agents, Clearly Explained</a> (Jeff Su, 10 min): the simplest explanation of what an agent actually is. No coding needed.</p>
+      <p><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a> (Anthropic): the most-shared guide on how agents are built, from simple workflows to full agents.</p>
+      <p><a href="https://huggingface.co/learn/agents-course/unit0/introduction" target="_blank" rel="noopener">Hugging Face AI Agents Course</a>: a free course that takes you from zero to building your own agents.</p>
+      <p><a href="https://www.deeplearning.ai/courses/agentic-ai/" target="_blank" rel="noopener">Agentic AI with Andrew Ng</a> (DeepLearning.AI): free to audit. The design patterns behind every word on this list.</p>
+      <p><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct: Synergizing Reasoning and Acting in Language Models</a> (Yao et al., 2022): paper zero. The "think, act, look at the result, repeat" loop that every agent here is built on.</p>
+    </div>
+    <div class="note">
+      <b>One habit that puts you ahead:</b> every word's "Start here" video is under 20 minutes. Watch one a day for 13 days and you'll understand how AI agents really work better than most people using them.
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta-card">
+      <span class="eyebrow">Learn to use them properly</span>
+      <h3 class="display">More power than any one person had before</h3>
+      <p>I break down the words, tools and ideas that matter in AI every week: what's real, what's hype, and how to learn it for free. If you like any of these topics, follow along.</p>
+      <a class="btn" href="https://www.instagram.com/aiwithunnati/" target="_blank" rel="noopener">Follow @aiwithunnati</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="name">Unnati Tripathi</div>
+    <div class="title">AI Educator &amp; Content Creator · CEO &amp; Co-Founder, Maester Labs</div>
+    <a href="https://www.instagram.com/aiwithunnati/" target="_blank" rel="noopener">@aiwithunnati</a>
+    <p class="fine">Status of each word checked on 19 December 2026. This field moves fast, so check the linked sources for the latest. All resources are free to access; some tools have paid tiers, and Skydive needs a paid ChatGPT plan.</p>
+    <div class="copy">© 2026 Unnati Tripathi. All rights reserved.</div>
+  </div>
+</footer>
+
+<a class="totop" id="totop" href="#map">↑ The 13</a>
+
+<script>
+(function(){
+  var b=document.getElementById('totop');
+  var m=document.getElementById('map');
+  window.addEventListener('scroll',function(){
+    b.classList.toggle('show',window.scrollY>m.offsetTop+600);
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
